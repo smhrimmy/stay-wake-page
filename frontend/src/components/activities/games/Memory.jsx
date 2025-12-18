@@ -34,15 +34,16 @@ const Memory = () => {
 
   useEffect(() => {
     if (flipped.length === 2) {
-      setMoves(moves + 1);
+      setMoves(m => m + 1);
       const [first, second] = flipped;
       if (cards[first].emoji === cards[second].emoji) {
-        setMatched([...matched, first, second]);
+        setMatched(prev => [...prev, first, second]);
         setFlipped([]);
       } else {
         setTimeout(() => setFlipped([]), 1000);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flipped]);
 
   const handleCardClick = (index) => {
