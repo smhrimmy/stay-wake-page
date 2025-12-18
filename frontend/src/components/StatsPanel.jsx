@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Clock, Target, TrendingUp } from 'lucide-react';
+import { X, Clock, Target, TrendingUp, BarChart3 } from 'lucide-react';
 import { Button } from './ui/button';
 import { mockStats } from '../mockData';
 
