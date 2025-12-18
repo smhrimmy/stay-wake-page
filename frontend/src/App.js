@@ -8,6 +8,7 @@ import CurrentTime from '@/components/CurrentTime';
 import WakeLockStatus from '@/components/WakeLockStatus';
 import StatsPanel from '@/components/StatsPanel';
 import SettingsPanel from '@/components/SettingsPanel';
+import ActivitiesHub from '@/components/ActivitiesHub';
 import { backgroundThemes } from '@/mockData';
 import '@/styles/animations.css';
 
@@ -16,6 +17,7 @@ function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isStatsOpen, setIsStatsOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isActivitiesOpen, setIsActivitiesOpen] = useState(false);
   const [currentBackground, setCurrentBackground] = useState(backgroundThemes[0]);
   const [theme, setTheme] = useState('dark');
   const [settings, setSettings] = useState({
