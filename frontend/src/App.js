@@ -1,52 +1,117 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import React, { useState, useEffect } from 'react';
+import { Toaster } from '@/components/ui/toaster';
+import VideoBackground from '@/components/VideoBackground';
+import Timer from '@/components/Timer';
+import Controls from '@/components/Controls';
+import BackgroundSelector from '@/components/BackgroundSelector';
+import CurrentTime from '@/components/CurrentTime';
+import WakeLockStatus from '@/components/WakeLockStatus';
+import StatsPanel from '@/components/StatsPanel';
+import SettingsPanel from '@/components/SettingsPanel';
+import { backgroundThemes } from '@/mockData';
+import '@/styles/animations.css';
 
 function App() {
+  const [showBackground, setShowBackground] = useState(true);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isStatsOpen, setIsStatsOpen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [currentBackground, setCurrentBackground] = useState(backgroundThemes[0]);
+  const [theme, setTheme] = useState('dark');
+  const [settings, setSettings] = useState({
+    volume: 50,
+    ambientSound: null,
+    notifications: true
+  });
+
+  useEffect(() => {
+    // Load saved preferences from localStorage
+    const savedBackground = localStorage.getItem('selectedBackground');
+    const savedTheme = localStorage.getItem('theme');
+    const savedSettings = localStorage.getItem('settings');
+
+    if (savedBackground) {
+      const bg = backgroundThemes.find(t => t.id === savedBackground);
+      if (bg) setCurrentBackground(bg);
+    }
+    if (savedTheme) setTheme(savedTheme);
+    if (savedSettings) setSettings(JSON.parse(savedSettings));
+  }, []);
+
+  const handleBackgroundSelect = (theme) => {
+    setCurrentBackground(theme);
+    localStorage.setItem('selectedBackground', theme.id);
+    setIsMenuOpen(false);
+  };
+
+  const handleToggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+  };
+
+  const handleSettingsChange = (newSettings) => {
+    setSettings(newSettings);
+    localStorage.setItem('settings', JSON.stringify(newSettings));
+  };
+
+  const handleRefresh = () => {
+    window.location.reload();
+  };
+
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+    <div className={`app-container ${theme}`}>
+      {/* Video Background */}
+      <VideoBackground theme={currentBackground} show={showBackground} />
+
+      {/* Main Content */}
+      <div className="relative z-10 min-h-screen flex flex-col items-center justify-center">
+        {/* Timer */}
+        <Timer mode="stopwatch" />
+        
+        {/* Wake Lock Status */}
+        <WakeLockStatus />
+        
+        {/* Current Time */}
+        <CurrentTime />
+      </div>
+
+      {/* Controls */}
+      <Controls
+        showBackground={showBackground}
+        onToggleBackground={() => setShowBackground(!showBackground)}
+        onRefresh={handleRefresh}
+        onOpenMenu={() => setIsMenuOpen(true)}
+        onOpenSettings={() => setIsSettingsOpen(true)}
+        onOpenStats={() => setIsStatsOpen(true)}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+      />
+
+      {/* Background Selector */}
+      <BackgroundSelector
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        onSelect={handleBackgroundSelect}
+        currentBackground={currentBackground}
+      />
+
+      {/* Stats Panel */}
+      <StatsPanel
+        isOpen={isStatsOpen}
+        onClose={() => setIsStatsOpen(false)}
+      />
+
+      {/* Settings Panel */}
+      <SettingsPanel
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        settings={settings}
+        onSettingsChange={handleSettingsChange}
+      />
+
+      {/* Toast notifications */}
+      <Toaster />
     </div>
   );
 }
