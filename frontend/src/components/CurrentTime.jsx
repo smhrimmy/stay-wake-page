@@ -30,11 +30,11 @@ const CurrentTime = () => {
   };
 
   return (
-    <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-30 text-center">
-      <div className="text-white text-2xl font-semibold mb-1 time-glow">
+    <div className="fixed bottom-16 md:bottom-20 left-1/2 -translate-x-1/2 z-30 text-center px-4">
+      <div className="text-white text-lg md:text-2xl font-semibold mb-1 time-glow">
         {formatTime(currentTime)}
       </div>
-      <div className="text-white/60 text-sm">
+      <div className="text-white/60 text-xs md:text-sm">
         {formatDate(currentTime)}
       </div>
     </div>
