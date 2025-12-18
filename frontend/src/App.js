@@ -86,6 +86,7 @@ function App() {
         onOpenMenu={() => setIsMenuOpen(true)}
         onOpenSettings={() => setIsSettingsOpen(true)}
         onOpenStats={() => setIsStatsOpen(true)}
+        onOpenActivities={() => setIsActivitiesOpen(true)}
         theme={theme}
         onToggleTheme={handleToggleTheme}
       />
@@ -110,6 +111,12 @@ function App() {
         onClose={() => setIsSettingsOpen(false)}
         settings={settings}
         onSettingsChange={handleSettingsChange}
+      />
+
+      {/* Activities Hub */}
+      <ActivitiesHub
+        isOpen={isActivitiesOpen}
+        onClose={() => setIsActivitiesOpen(false)}
       />
 
       {/* Toast notifications */}
